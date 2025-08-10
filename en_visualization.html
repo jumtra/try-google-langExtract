@@ -1,0 +1,190 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+    <div class="lx-animated-wrapper lx-gif-optimized">
+      <div class="lx-attributes-panel">
+        <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">character</span> <span class="lx-label" style="background-color:#C8E6C9;">emotion</span></div>
+        <div id="attributesContainer"></div>
+      </div>
+      <div class="lx-text-window" id="textWindow">
+            Once upon a time there was a <span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#D2E3FC;">sweet little girl</span>. <span class="lx-highlight" data-idx="1" style="background-color:#C8E6C9;">Everyone who saw her liked her</span>, but most of all her <span class="lx-highlight" data-idx="2" style="background-color:#D2E3FC;">grandmother</span>, <span class="lx-highlight" data-idx="3" style="background-color:#C8E6C9;">who did not know what to give the child next</span>. Once she gave her a <span class="lx-highlight" data-idx="4" style="background-color:#D2E3FC;">little</span> cap made of red velvet. <span class="lx-highlight" data-idx="5" style="background-color:#C8E6C9;">Because it suited her so well, and she wanted to wear it all the time</span>, she came to be known as <span class="lx-highlight" data-idx="6" style="background-color:#D2E3FC;">Little Red Riding Hood</span>. One day her <span class="lx-highlight" data-idx="7" style="background-color:#D2E3FC;">mother</span> said to her: &quot;Come Little Red Riding Hood. Here is a piece of cake and a bottle of wine. Take them to your grandmother. <span class="lx-highlight" data-idx="8" style="background-color:#C8E6C9;">She is sick and weak, and they will do her well.</span> <span class="lx-highlight" data-idx="9" style="background-color:#C8E6C9;">Mind your manners and give her my greetings. Behave yourself on the way, and do not leave the path, or you might fall down and break the glass, and then there will be nothing for your sick grandmother</span>.&quot;
+Little Red Riding Hood <span class="lx-highlight" data-idx="10" style="background-color:#C8E6C9;">promised to obey her mother.</span> The grandmother lived out in the woods, a half hour from the village. When Little Red Riding Hood entered the woods a <span class="lx-highlight" data-idx="11" style="background-color:#D2E3FC;">wolf</span> came up to her. <span class="lx-highlight" data-idx="12" style="background-color:#C8E6C9;">She did not know what a wicked animal he was, and was not afraid of him.</span> &quot;<span class="lx-highlight" data-idx="13" style="background-color:#C8E6C9;">Good day to you, <span class="lx-highlight" data-idx="14" style="background-color:#D2E3FC;"><span class="lx-highlight" data-idx="15" style="background-color:#D2E3FC;"><span class="lx-highlight" data-idx="16" style="background-color:#D2E3FC;"><span class="lx-highlight" data-idx="17" style="background-color:#D2E3FC;">Little Red Riding Hood</span></span></span></span></span>.&quot; - &quot;<span class="lx-highlight" data-idx="18" style="background-color:#C8E6C9;">Thank you, <span class="lx-highlight" data-idx="19" style="background-color:#D2E3FC;"><span class="lx-highlight" data-idx="20" style="background-color:#D2E3FC;"><span class="lx-highlight" data-idx="21" style="background-color:#D2E3FC;"><span class="lx-highlight" data-idx="22" style="background-color:#D2E3FC;"><span class="lx-highlight" data-idx="23" style="background-color:#D2E3FC;">wolf</span></span></span></span></span></span>.&quot; - &quot;<span class="lx-highlight" data-idx="24" style="background-color:#C8E6C9;">Where are you going so early, Little Red Riding Hood</span>?&quot; - &quot;<span class="lx-highlight" data-idx="25" style="background-color:#C8E6C9;">To grandmother&#x27;s</span>.&quot; - &quot;<span class="lx-highlight" data-idx="26" style="background-color:#C8E6C9;">And what are you carrying under your apron</span>?&quot; - &quot;<span class="lx-highlight" data-idx="27" style="background-color:#C8E6C9;">Grandmother is sick and weak, and I am taking her some cake and wine. We baked yesterday, and they should give her strength</span>.&quot; - &quot;<span class="lx-highlight" data-idx="28" style="background-color:#C8E6C9;">Little Red Riding Hood, just where does your grandmother live</span>?&quot; - &quot;<span class="lx-highlight" data-idx="29" style="background-color:#C8E6C9;">Her house is a good quarter hour from here in the woods, under the three large oak trees. There&#x27;s a hedge of hazel bushes there. You must know the place</span>,&quot; said Little Red Riding Hood. The <span class="lx-highlight" data-idx="30" style="background-color:#D2E3FC;">wolf</span> thought to himself: &quot;<span class="lx-highlight" data-idx="31" style="background-color:#C8E6C9;">Now there is a tasty bite for me. Just how are you going to catch her</span>?&quot; Then he said: &quot;<span class="lx-highlight" data-idx="32" style="background-color:#C8E6C9;">Listen, Little Red Riding Hood, haven&#x27;t you seen the beautiful flowers that are blossoming in the woods? Why don&#x27;t you go and take a look? And I don&#x27;t believe you can hear how beautifully the birds are singing. You are walking along as though you were on your way to school in the village.</span> <span class="lx-highlight" data-idx="33" style="background-color:#C8E6C9;">It is very beautiful in the woods.</span>
+      </div>
+      <div class="lx-controls">
+        <div class="lx-button-row">
+          <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+          <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+          <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+        </div>
+        <div class="lx-progress-container">
+          <input type="range" id="progressSlider" class="lx-progress-slider"
+                 min="0" max="33" value="0"
+                 onchange="jumpToExtraction(this.value)">
+        </div>
+        <div class="lx-status-text">
+          Entity <span id="entityInfo">1/34</span> |
+          Pos <span id="posInfo">[33-50]</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        const extractions = [{"index": 0, "class": "character", "text": "sweet little girl", "color": "#D2E3FC", "startPos": 33, "endPos": 50, "beforeText": "    Once upon a time there was a ", "extractionText": "sweet little girl", "afterText": ". Everyone who saw her liked her, but most of all her grandmother, who did not know what to give the child next. Once she gave her a little cap made o", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">protagonist</span>}</div>"}, {"index": 1, "class": "emotion", "text": "Everyone who saw her liked her", "color": "#C8E6C9", "startPos": 52, "endPos": 82, "beforeText": "    Once upon a time there was a sweet little girl. ", "extractionText": "Everyone who saw her liked her", "afterText": ", but most of all her grandmother, who did not know what to give the child next. Once she gave her a little cap made of red velvet. Because it suited ", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">adored</span>}</div>"}, {"index": 2, "class": "character", "text": "grandmother", "color": "#D2E3FC", "startPos": 104, "endPos": 115, "beforeText": "    Once upon a time there was a sweet little girl. Everyone who saw her liked her, but most of all her ", "extractionText": "grandmother", "afterText": ", who did not know what to give the child next. Once she gave her a little cap made of red velvet. Because it suited her so well, and she wanted to we", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">caring relative</span>}</div>"}, {"index": 3, "class": "emotion", "text": "who did not know what to give the child next", "color": "#C8E6C9", "startPos": 117, "endPos": 161, "beforeText": "    Once upon a time there was a sweet little girl. Everyone who saw her liked her, but most of all her grandmother, ", "extractionText": "who did not know what to give the child next", "afterText": ". Once she gave her a little cap made of red velvet. Because it suited her so well, and she wanted to wear it all the time, she came to be known as Li", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">generous</span>}</div>"}, {"index": 4, "class": "character", "text": "Little Red Riding Hood", "color": "#D2E3FC", "startPos": 183, "endPos": 189, "beforeText": "sweet little girl. Everyone who saw her liked her, but most of all her grandmother, who did not know what to give the child next. Once she gave her a ", "extractionText": "little", "afterText": " cap made of red velvet. Because it suited her so well, and she wanted to wear it all the time, she came to be known as Little Red Riding Hood. One da", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">protagonist</span>}</div>"}, {"index": 5, "class": "emotion", "text": "Because it suited her so well, and she wanted to wear it all the time", "color": "#C8E6C9", "startPos": 214, "endPos": 283, "beforeText": " saw her liked her, but most of all her grandmother, who did not know what to give the child next. Once she gave her a little cap made of red velvet. ", "extractionText": "Because it suited her so well, and she wanted to wear it all the time", "afterText": ", she came to be known as Little Red Riding Hood. One day her mother said to her: &quot;Come Little Red Riding Hood. Here is a piece of cake and a bottle o", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">fondness</span>}</div>"}, {"index": 6, "class": "character", "text": "Little Red Riding Hood", "color": "#D2E3FC", "startPos": 309, "endPos": 331, "beforeText": "xt. Once she gave her a little cap made of red velvet. Because it suited her so well, and she wanted to wear it all the time, she came to be known as ", "extractionText": "Little Red Riding Hood", "afterText": ". One day her mother said to her: &quot;Come Little Red Riding Hood. Here is a piece of cake and a bottle of wine. Take them to your grandmother. She is si", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">protagonist</span>}</div>"}, {"index": 7, "class": "character", "text": "mother", "color": "#D2E3FC", "startPos": 345, "endPos": 351, "beforeText": "ade of red velvet. Because it suited her so well, and she wanted to wear it all the time, she came to be known as Little Red Riding Hood. One day her ", "extractionText": "mother", "afterText": " said to her: &quot;Come Little Red Riding Hood. Here is a piece of cake and a bottle of wine. Take them to your grandmother. She is sick and weak, and the", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">parent</span>}</div>"}, {"index": 8, "class": "emotion", "text": "She is sick and weak, and they will do her well.", "color": "#C8E6C9", "startPos": 472, "endPos": 520, "beforeText": "ding Hood. One day her mother said to her: &quot;Come Little Red Riding Hood. Here is a piece of cake and a bottle of wine. Take them to your grandmother. ", "extractionText": "She is sick and weak, and they will do her well.", "afterText": " Mind your manners and give her my greetings. Behave yourself on the way, and do not leave the path, or you might fall down and break the glass, and t", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">illness</span>}</div>"}, {"index": 9, "class": "emotion", "text": "Mind your manners and give her my greetings. Behave yourself on the way, and do not leave the path, or you might fall down and break the glass, and then there will be nothing for your sick grandmother.", "color": "#C8E6C9", "startPos": 521, "endPos": 721, "beforeText": "Little Red Riding Hood. Here is a piece of cake and a bottle of wine. Take them to your grandmother. She is sick and weak, and they will do her well. ", "extractionText": "Mind your manners and give her my greetings. Behave yourself on the way, and do not leave the path, or you might fall down and break the glass, and then there will be nothing for your sick grandmother", "afterText": ".&quot;\nLittle Red Riding Hood promised to obey her mother. The grandmother lived out in the woods, a half hour from the village. When Little Red Riding Ho", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">cautionary advice</span>}</div>"}, {"index": 10, "class": "emotion", "text": "promised to obey her mother.", "color": "#C8E6C9", "startPos": 747, "endPos": 775, "beforeText": " do not leave the path, or you might fall down and break the glass, and then there will be nothing for your sick grandmother.&quot;\nLittle Red Riding Hood ", "extractionText": "promised to obey her mother.", "afterText": " The grandmother lived out in the woods, a half hour from the village. When Little Red Riding Hood entered the woods a wolf came up to her. She did no", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">obedience</span>}</div>"}, {"index": 11, "class": "character", "text": "wolf", "color": "#D2E3FC", "startPos": 894, "endPos": 898, "beforeText": "od promised to obey her mother. The grandmother lived out in the woods, a half hour from the village. When Little Red Riding Hood entered the woods a ", "extractionText": "wolf", "afterText": " came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, wol", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">antagonist</span>}</div>"}, {"index": 12, "class": "emotion", "text": "She did not know what a wicked animal he was, and was not afraid of him.", "color": "#C8E6C9", "startPos": 915, "endPos": 987, "beforeText": "er mother. The grandmother lived out in the woods, a half hour from the village. When Little Red Riding Hood entered the woods a wolf came up to her. ", "extractionText": "She did not know what a wicked animal he was, and was not afraid of him.", "afterText": " &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;An", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">innocence</span>}</div>"}, {"index": 13, "class": "emotion", "text": "Good day to you, Little Red Riding Hood.", "color": "#C8E6C9", "startPos": 989, "endPos": 1028, "beforeText": "llage. When Little Red Riding Hood entered the woods a wolf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;", "extractionText": "Good day to you, Little Red Riding Hood", "afterText": ".&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">feigned cordiality</span>}</div>"}, {"index": 14, "class": "character", "text": "Little Red Riding Hood", "color": "#D2E3FC", "startPos": 1006, "endPos": 1028, "beforeText": "e Red Riding Hood entered the woods a wolf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, ", "extractionText": "Little Red Riding Hood", "afterText": ".&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">protagonist</span>}</div>"}, {"index": 15, "class": "character", "text": "Little Red Riding Hood", "color": "#D2E3FC", "startPos": 1006, "endPos": 1028, "beforeText": "e Red Riding Hood entered the woods a wolf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, ", "extractionText": "Little Red Riding Hood", "afterText": ".&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">protagonist</span>}</div>"}, {"index": 16, "class": "character", "text": "Little Red Riding Hood", "color": "#D2E3FC", "startPos": 1006, "endPos": 1028, "beforeText": "e Red Riding Hood entered the woods a wolf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, ", "extractionText": "Little Red Riding Hood", "afterText": ".&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">protagonist</span>}</div>"}, {"index": 17, "class": "character", "text": "Little Red Riding Hood", "color": "#D2E3FC", "startPos": 1006, "endPos": 1028, "beforeText": "e Red Riding Hood entered the woods a wolf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, ", "extractionText": "Little Red Riding Hood", "afterText": ".&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">protagonist</span>}</div>"}, {"index": 18, "class": "emotion", "text": "Thank you, wolf.", "color": "#C8E6C9", "startPos": 1034, "endPos": 1049, "beforeText": "e woods a wolf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;", "extractionText": "Thank you, wolf", "afterText": ".&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is s", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">politeness</span>}</div>"}, {"index": 19, "class": "character", "text": "wolf", "color": "#D2E3FC", "startPos": 1045, "endPos": 1049, "beforeText": "olf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, ", "extractionText": "wolf", "afterText": ".&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is s", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">antagonist</span>}</div>"}, {"index": 20, "class": "character", "text": "wolf", "color": "#D2E3FC", "startPos": 1045, "endPos": 1049, "beforeText": "olf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, ", "extractionText": "wolf", "afterText": ".&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is s", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">antagonist</span>}</div>"}, {"index": 21, "class": "character", "text": "wolf", "color": "#D2E3FC", "startPos": 1045, "endPos": 1049, "beforeText": "olf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, ", "extractionText": "wolf", "afterText": ".&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is s", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">antagonist</span>}</div>"}, {"index": 22, "class": "character", "text": "wolf", "color": "#D2E3FC", "startPos": 1045, "endPos": 1049, "beforeText": "olf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, ", "extractionText": "wolf", "afterText": ".&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is s", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">antagonist</span>}</div>"}, {"index": 23, "class": "character", "text": "wolf", "color": "#D2E3FC", "startPos": 1045, "endPos": 1049, "beforeText": "olf came up to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, ", "extractionText": "wolf", "afterText": ".&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is s", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">antagonist</span>}</div>"}, {"index": 24, "class": "emotion", "text": "Where are you going so early, Little Red Riding Hood?", "color": "#C8E6C9", "startPos": 1055, "endPos": 1107, "beforeText": "p to her. She did not know what a wicked animal he was, and was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, wolf.&quot; - &quot;", "extractionText": "Where are you going so early, Little Red Riding Hood", "afterText": "?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is sick and weak, and I am taking her some cake and wine. We b", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">inquisitiveness</span>}</div>"}, {"index": 25, "class": "emotion", "text": "To grandmother's.", "color": "#C8E6C9", "startPos": 1113, "endPos": 1129, "beforeText": "d was not afraid of him. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;", "extractionText": "To grandmother&#x27;s", "afterText": ".&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;Grandmother is sick and weak, and I am taking her some cake and wine. We baked yesterday, and th", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">directness</span>}</div>"}, {"index": 26, "class": "emotion", "text": "And what are you carrying under your apron?", "color": "#C8E6C9", "startPos": 1135, "endPos": 1177, "beforeText": "m. &quot;Good day to you, Little Red Riding Hood.&quot; - &quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;", "extractionText": "And what are you carrying under your apron", "afterText": "?&quot; - &quot;Grandmother is sick and weak, and I am taking her some cake and wine. We baked yesterday, and they should give her strength.&quot; - &quot;Little Red Ridi", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">probing</span>}</div>"}, {"index": 27, "class": "emotion", "text": "Grandmother is sick and weak, and I am taking her some cake and wine. We baked yesterday, and they should give her strength.", "color": "#C8E6C9", "startPos": 1183, "endPos": 1306, "beforeText": "&quot;Thank you, wolf.&quot; - &quot;Where are you going so early, Little Red Riding Hood?&quot; - &quot;To grandmother&#x27;s.&quot; - &quot;And what are you carrying under your apron?&quot; - &quot;", "extractionText": "Grandmother is sick and weak, and I am taking her some cake and wine. We baked yesterday, and they should give her strength", "afterText": ".&quot; - &quot;Little Red Riding Hood, just where does your grandmother live?&quot; - &quot;Her house is a good quarter hour from here in the woods, under the three larg", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">concern</span>}</div>"}, {"index": 28, "class": "emotion", "text": "Little Red Riding Hood, just where does your grandmother live?", "color": "#C8E6C9", "startPos": 1312, "endPos": 1373, "beforeText": "nder your apron?&quot; - &quot;Grandmother is sick and weak, and I am taking her some cake and wine. We baked yesterday, and they should give her strength.&quot; - &quot;", "extractionText": "Little Red Riding Hood, just where does your grandmother live", "afterText": "?&quot; - &quot;Her house is a good quarter hour from here in the woods, under the three large oak trees. There&#x27;s a hedge of hazel bushes there. You must know t", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">strategic inquiry</span>}</div>"}, {"index": 29, "class": "emotion", "text": "Her house is a good quarter hour from here in the woods, under the three large oak trees. There's a hedge of hazel bushes there. You must know the place,", "color": "#C8E6C9", "startPos": 1379, "endPos": 1531, "beforeText": "her some cake and wine. We baked yesterday, and they should give her strength.&quot; - &quot;Little Red Riding Hood, just where does your grandmother live?&quot; - &quot;", "extractionText": "Her house is a good quarter hour from here in the woods, under the three large oak trees. There&#x27;s a hedge of hazel bushes there. You must know the place", "afterText": ",&quot; said Little Red Riding Hood. The wolf thought to himself: &quot;Now there is a tasty bite for me. Just how are you going to catch her?&quot; Then he said: &quot;L", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">detailed explanation</span>}</div>"}, {"index": 30, "class": "character", "text": "wolf", "color": "#D2E3FC", "startPos": 1567, "endPos": 1571, "beforeText": "here in the woods, under the three large oak trees. There&#x27;s a hedge of hazel bushes there. You must know the place,&quot; said Little Red Riding Hood. The ", "extractionText": "wolf", "afterText": " thought to himself: &quot;Now there is a tasty bite for me. Just how are you going to catch her?&quot; Then he said: &quot;Listen, Little Red Riding Hood, haven&#x27;t y", "attributesHtml": "<div><strong>class:</strong> character</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">role</span>: <span class=\"lx-attr-value\">antagonist</span>}</div>"}, {"index": 31, "class": "emotion", "text": "Now there is a tasty bite for me. Just how are you going to catch her?", "color": "#C8E6C9", "startPos": 1593, "endPos": 1662, "beforeText": "he three large oak trees. There&#x27;s a hedge of hazel bushes there. You must know the place,&quot; said Little Red Riding Hood. The wolf thought to himself: &quot;", "extractionText": "Now there is a tasty bite for me. Just how are you going to catch her", "afterText": "?&quot; Then he said: &quot;Listen, Little Red Riding Hood, haven&#x27;t you seen the beautiful flowers that are blossoming in the woods? Why don&#x27;t you go and take a", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">predatory scheming</span>}</div>"}, {"index": 32, "class": "emotion", "text": "Listen, Little Red Riding Hood, haven't you seen the beautiful flowers that are blossoming in the woods? Why don't you go and take a look? And I don't believe you can hear how beautifully the birds are singing. You are walking along as though you were on your way to school in the village.", "color": "#C8E6C9", "startPos": 1680, "endPos": 1969, "beforeText": "e,&quot; said Little Red Riding Hood. The wolf thought to himself: &quot;Now there is a tasty bite for me. Just how are you going to catch her?&quot; Then he said: &quot;", "extractionText": "Listen, Little Red Riding Hood, haven&#x27;t you seen the beautiful flowers that are blossoming in the woods? Why don&#x27;t you go and take a look? And I don&#x27;t believe you can hear how beautifully the birds are singing. You are walking along as though you were on your way to school in the village.", "afterText": " It is very beautiful in the woods.", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">manipulative persuasion</span>}</div>"}, {"index": 33, "class": "emotion", "text": "It is very beautiful in the woods.", "color": "#C8E6C9", "startPos": 1970, "endPos": 2004, "beforeText": "nd I don&#x27;t believe you can hear how beautifully the birds are singing. You are walking along as though you were on your way to school in the village. ", "extractionText": "It is very beautiful in the woods.", "afterText": "", "attributesHtml": "<div><strong>class:</strong> emotion</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">feeling</span>: <span class=\"lx-attr-value\">admiration</span>}</div>"}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+          document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+          document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+          document.getElementById('progressSlider').value = currentIndex;
+
+          const playBtn = document.querySelector('.lx-control-btn');
+          if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+          const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+          if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+          const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+          if (currentSpan) {
+            currentSpan.classList.add('lx-current-highlight');
+            currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    </script>

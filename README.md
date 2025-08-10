@@ -1,43 +1,53 @@
-# Python Template Project
+# Language Extraction Project
 
-A basic Python template project demonstrating a simple module with arithmetic operations, set up with `hatch` for dependency management, `pytest` for testing, `mypy` for type checking, and `ruff` for linting.
+A Python project demonstrating language extraction using the `langextract` library. This project is set up with `uv` for dependency management, `pytest` for testing, `mypy` for type checking, and `ruff` for linting.
 
 ## Installation
 
-1. **Clone the repository:**
+1.  **Clone the repository:**
 
     ```bash
-    git clone https://github.com/jumtra/python-template.git
-    cd python-template
+    git clone https://github.com/jumtra/try-google-langExtract.git # Assuming this is the correct repo name
+    cd try-google-langExtract
     ```
 
-2. **Create and activate a virtual environment:**
+2.  **Create and activate a virtual environment:**
 
     ```bash
     uv venv
     source .venv/bin/activate
     ```
 
-3. **Install dependencies:**
+3.  **Install dependencies:**
 
     ```bash
     uv add --group dev
     uv add
+    uv pip install -e .
     ```
 
 ## Usage
 
-You can import and use the `add` and `subtract` functions from `my_module`:
+This project uses the `langextract` library to perform language extraction.
 
-```python
-from my_module.main import add, subtract
+To run the main script:
 
-result_add = add(5, 3)
-print(f"5 + 3 = {result_add}") # Output: 5 + 3 = 8
-
-result_subtract = subtract(10, 4)
-print(f"10 - 4 = {result_subtract}") # Output: 10 - 4 = 6
+```bash
+uv run main.py
 ```
+
+### API Key Configuration
+
+The `langextract` library, especially when using cloud-hosted models, requires an API key. You must provide this API key via the `LANGEXTRACT_API_KEY` environment variable.
+
+Example:
+
+```bash
+export LANGEXTRACT_API_KEY="YOUR_API_KEY_HERE"
+uv run main.py
+```
+
+Replace `"YOUR_API_KEY_HERE"` with your actual `langextract` API key.
 
 ## Testing
 

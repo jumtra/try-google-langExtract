@@ -44,4 +44,7 @@
     "coverage-gutters.showLineCoverage": true,
     // ルーラーでのカバレッジ表示有無(default: false)
     "coverage-gutters.showRulerCoverage": true,
+    "cSpell.words": [
+        "langextract"
+    ],
 }

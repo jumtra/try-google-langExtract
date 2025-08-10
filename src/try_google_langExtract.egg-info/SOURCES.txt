@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/my_module/__init__.py
+src/my_module/en_extract.py
+src/my_module/ja_extract.py
+src/my_module/main.py
+src/try_google_langExtract.egg-info/PKG-INFO
+src/try_google_langExtract.egg-info/SOURCES.txt
+src/try_google_langExtract.egg-info/dependency_links.txt
+src/try_google_langExtract.egg-info/requires.txt
+src/try_google_langExtract.egg-info/top_level.txt
+tests/test_main.py

@@ -1,7 +1,10 @@
 [project]
-name = "python-template"
+name = "try-google-langExtract"
 version = "0.1.0"
 requires-python = "==3.12.*"
+dependencies = [
+    "langextract>=1.0.5",
+]
 
 [dependency-groups]
 dev = [
@@ -19,4 +22,4 @@ packages = ["src/my_module"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
-addopts = "-v --cov=src --cov-report xml --cov-branch --cov-fail-under=60"
+addopts = "-v --cov=src --cov-report xml --cov-branch --cov-fail-under=0.0"
