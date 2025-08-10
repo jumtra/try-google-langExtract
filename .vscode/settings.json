@@ -1,0 +1,47 @@
+{
+    // Ruffの設定 ---------------------------
+    "[python]": {
+        // 保存時にコードを整理
+        "editor.formatOnSave": true,
+        // デフォルトのformatterにruffを指定
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.codeActionsOnSave": {
+            // 保存時にimportを整理
+            "source.organizeImports": "explicit"
+        }
+    },
+    "ruff.format.args": [
+        "--config=ruff.toml"
+    ],
+    "ruff.lint.args": [
+        "--config=ruff.toml"
+    ],
+    "ruff.codeAction.fixViolation": { // Quick Fix を表示するか否か。
+        "enable": true
+    },
+    "ruff.codeAction.disableRuleComment": { // # nopa でQuick Fixを無視するか否か。
+        "enable": true
+    },
+
+    // mypyの設定 ---------------------------
+    // 設定ファイルの指定
+    "mypy-type-checker.args": [
+        "--config-file",
+        "mypy.toml"
+    ],
+
+    // pytestの設定 ---------------------------
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+
+    // ファイル保存時にテスト対象コードを自動的に探索
+    "python.testing.autoTestDiscoverOnSaveEnabled": true,
+
+    // エディタ上のカバレッジ表示設定
+    // ガター(ブレークポイント等が表示される場所)でのカバレッジ表示有無(default: true)
+    "coverage-gutters.showGutterCoverage": true,
+    // エディタ行でのカバレッジ表示有無(default: false)
+    "coverage-gutters.showLineCoverage": true,
+    // ルーラーでのカバレッジ表示有無(default: false)
+    "coverage-gutters.showRulerCoverage": true,
+}

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "main"
+      - "dev"
+      - "feature/**"
+      - "hotfix/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  Check:
+    runs-on: ubuntu-latest
+
+    steps:
+        - uses: actions/checkout@v4
+        - uses: astral-sh/setup-uv@v5
+          with:
+            version: 0.5.11
+            python-version: 3.12
+        - name: Sync uv
+          run: uv sync --frozen
+        - name: Check ruff
+          run: uv run ruff check
+        - name: Run mypy
+          run: uv run mypy . --config-file mypy.toml
+        - name: Run pytest
+          run: uv run pytest

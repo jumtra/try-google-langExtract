@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python/
+
+# uv
+.uv/
+
+# Nix
+.nix-profile
+result
+.direnv/
+.envrc
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# IDEs
+.idea/
+
+# OS generated files
+.DS_Store
+thumbs.db
+
+# pytest
+coverage.xml
+*.cover
